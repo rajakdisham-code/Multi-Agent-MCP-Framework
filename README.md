@@ -259,26 +259,6 @@ docs/dashboard.png
 
 ---
 
-## Execution Workflow
-
-*(Add Screenshot Here)*
-
-```
-docs/workflow.png
-```
-
----
-
-## Results Panel
-
-*(Add Screenshot Here)*
-
-```
-docs/results.png
-```
-
----
-
 #  Workflow
 
 ```
@@ -338,7 +318,7 @@ Final Result
 
 #  Author
 
-**Hitesh Rajak**
+**Disham Rajak**
 
 B.Tech, Environmental Science & Engineering  
 Indian Institute of Technology Bombay (IIT Bombay)
