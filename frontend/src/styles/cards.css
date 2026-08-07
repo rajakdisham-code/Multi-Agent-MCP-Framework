@@ -1,0 +1,31 @@
+.card{
+
+    background:#182235;
+
+    border:1px solid #263244;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    margin-bottom:12px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.badge{
+
+    padding:5px 12px;
+
+    background:#334155;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+}
