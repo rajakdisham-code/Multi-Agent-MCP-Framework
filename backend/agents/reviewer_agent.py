@@ -1,4 +1,4 @@
-from agents.base_agent import BaseAgent
+from agents.base_agent import BaseAgent, text_of
 
 
 class ReviewerAgent(BaseAgent):
@@ -20,7 +20,4 @@ Review the following work.
 
         response = self.llm.invoke(prompt)
 
-        if isinstance(response.content, list):
-            return response.content[0]["text"]
-
-        return response.content
+        return text_of(response.content)

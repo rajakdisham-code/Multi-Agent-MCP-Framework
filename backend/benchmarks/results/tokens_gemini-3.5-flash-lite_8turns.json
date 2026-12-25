@@ -1,0 +1,362 @@
+{
+  "full:0": [
+    {
+      "session": "bench-13a6bd6f-a600-4757-9d94-a5ee2a712301",
+      "message": "My project is called Nimbus and it uses PostgreSQL. Acknowledge briefly.",
+      "correct": true,
+      "answer": "Understood. The Nimbus project uses PostgreSQL.",
+      "calls": 2,
+      "input": 405,
+      "output": 58,
+      "reasoning": 0,
+      "total": 463
+    },
+    {
+      "session": "bench-13a6bd6f-a600-4757-9d94-a5ee2a712301",
+      "message": "Explain what database indexing is.",
+      "correct": true,
+      "answer": "Database indexing is a technique used to speed up data retrieval in a database table at the cost of additional storage space and slightly slower write operations. \n\nThink of it like the index at the back of a textbook: instead of scanning every page (a sequential scan) to find a specific term, PostgreSQL can consult the index to instantly locate the exact physical storage location of the desired row.",
+      "calls": 2,
+      "input": 460,
+      "output": 118,
+      "reasoning": 0,
+      "total": 578
+    },
+    {
+      "session": "bench-13a6bd6f-a600-4757-9d94-a5ee2a712301",
+      "message": "Explain the difference between B-tree and hash indexes.",
+      "correct": true,
+      "answer": "For your PostgreSQL project, **Nimbus**, here is the difference between the two most common index types:\n\n* **B-tree Indexes:** The default and most versatile index type in PostgreSQL. They organize data in a balanced, sorted tree structure. Because the data is ordered, B-trees excel at **range queries** (e.g., finding dates between X and Y, or values greater than 100), as well as exact matches, sorting (`ORDER BY`), and prefix searches (`LIKE 'abc%'`).\n* **Hash Indexes:** These use a hash function to map keys directly to specific storage locations. They are exceptionally fast for **exact-match queries** (e.g., `WHERE id = 12345`), but they cannot be used for range queries or sorting because the hashed values lose their natural order. *(Note: Prior to PostgreSQL 10, hash indexes were not WAL-logged and were unsafe for replication, but they are fully robust now.)*\n\n**Summary rule of thumb:** Use a B-tree by default for flexibility and range queries; use a hash index only if you have a massive table with heavy exact-match-only lookups.",
+      "calls": 2,
+      "input": 923,
+      "output": 297,
+      "reasoning": 0,
+      "total": 1220
+    },
+    {
+      "session": "bench-13a6bd6f-a600-4757-9d94-a5ee2a712301",
+      "message": "What is connection pooling?",
+      "correct": true,
+      "answer": "For your PostgreSQL project, **Nimbus**, **connection pooling** is a technique used to manage and reuse database connections efficiently. \n\nOpening a new connection to PostgreSQL involves significant overhead (authenticating, allocating memory, establishing network sockets). Instead of opening and closing a connection for every single client request, a **connection pool** maintains a cache of pre-established, active connections. When Nimbus needs to query the database, it borrows a connection from the pool, uses it, and returns it so another request can reuse it. \n\nThis drastically reduces latency, conserves database memory, and prevents your application from overwhelming PostgreSQL with too many simultaneous connections.",
+      "calls": 2,
+      "input": 1157,
+      "output": 170,
+      "reasoning": 0,
+      "total": 1327
+    },
+    {
+      "session": "bench-13a6bd6f-a600-4757-9d94-a5ee2a712301",
+      "message": "Explain database transactions.",
+      "correct": true,
+      "answer": "For your PostgreSQL project, **Nimbus**, a **database transaction** is a sequence of one or more SQL operations executed as a single, indivisible unit of work. \n\nTransactions rely on the **ACID** properties:\n* **Atomicity:** All operations succeed, or the entire transaction fails and rolls back (all-or-nothing).\n* **Consistency:** The database transitions from one valid state to another, maintaining all defined rules and constraints.\n* **I (Isolation):** Concurrent transactions execute independently without interfering with one another.\n* **Durability:** Once committed, the changes are permanent, even in the event of a system crash.\n\nIn Nimbus, you wrap critical multi-step operations\u2014such as transferring funds or updating related records\u2014in a transaction block (`BEGIN` ... `COMMIT` / `ROLLBACK`) to ensure data integrity.",
+      "calls": 2,
+      "input": 1443,
+      "output": 223,
+      "reasoning": 0,
+      "total": 1666
+    },
+    {
+      "session": "bench-13a6bd6f-a600-4757-9d94-a5ee2a712301",
+      "message": "What is my project called?",
+      "correct": true,
+      "answer": "Your project is called **Nimbus**.",
+      "calls": 2,
+      "input": 1818,
+      "output": 53,
+      "reasoning": 0,
+      "total": 1871
+    },
+    {
+      "session": "bench-13a6bd6f-a600-4757-9d94-a5ee2a712301",
+      "message": "Which database does my project use?",
+      "correct": true,
+      "answer": "Based on the conversation history, the project uses **PostgreSQL**.",
+      "calls": 2,
+      "input": 1853,
+      "output": 60,
+      "reasoning": 0,
+      "total": 1913
+    },
+    {
+      "session": "bench-13a6bd6f-a600-4757-9d94-a5ee2a712301",
+      "message": "Write a SQL query to create an index on a users email column.",
+      "correct": true,
+      "answer": "Here is the SQL query to create an index on the `email` column for your **Nimbus** project using PostgreSQL:\n\n```sql\nCREATE INDEX idx_users_email ON users (email);\n```\n\n### Explanation:\n* **`CREATE INDEX`**: The standard PostgreSQL command to build a new index on a table.\n* **`idx_users_email`**: A descriptive name for the index, following a common convention (`table_column`).\n* **`ON users (email)`**: Specifies that the index should be built on the `email` column of the `users` table. \n\n*(Note: By default, this creates a **B-tree** index, which is the ideal choice for an email column since it handles exact-match lookups efficiently as well as potential prefix searches.)*",
+      "calls": 2,
+      "input": 1915,
+      "output": 223,
+      "reasoning": 0,
+      "total": 2138
+    }
+  ],
+  "window:0": [
+    {
+      "session": "bench-2be9e83f-8589-45b4-8278-8b00394cb666",
+      "message": "My project is called Nimbus and it uses PostgreSQL. Acknowledge briefly.",
+      "correct": true,
+      "answer": "Project Nimbus uses PostgreSQL. Acknowledged.",
+      "calls": 2,
+      "input": 404,
+      "output": 58,
+      "reasoning": 0,
+      "total": 462
+    },
+    {
+      "session": "bench-2be9e83f-8589-45b4-8278-8b00394cb666",
+      "message": "Explain what database indexing is.",
+      "correct": true,
+      "answer": "Database indexing is a data structure technique used to speed up the retrieval of rows from a table, much like an index in the back of a book. Without an index, PostgreSQL must perform a \"sequential scan\" (checking every single row) to find specific data. With an index, it can quickly locate the data using a pointer, significantly improving query performance.",
+      "calls": 2,
+      "input": 460,
+      "output": 113,
+      "reasoning": 0,
+      "total": 573
+    },
+    {
+      "session": "bench-2be9e83f-8589-45b4-8278-8b00394cb666",
+      "message": "Explain the difference between B-tree and hash indexes.",
+      "correct": true,
+      "answer": "The main differences between B-tree and hash indexes in PostgreSQL are:\n\n* **Data Structure:** A **B-tree** index organizes data in a balanced, self-sorting tree structure. A **hash** index uses a hash function to compute a bucket address, storing data in an unsorted, key-value lookup format.\n* **Query Types:** **B-tree** indexes are versatile and support equality searches as well as range queries (e.g., `<`, `>`, `BETWEEN`). **Hash** indexes are strictly limited to simple equality comparisons (e.g., `=` or `IN`).\n* **Performance:** While hash indexes can sometimes offer slightly faster lookups for exact-match queries, B-trees are the default general-purpose index because they handle a much wider variety of operations efficiently.",
+      "calls": 2,
+      "input": 913,
+      "output": 218,
+      "reasoning": 0,
+      "total": 1131
+    },
+    {
+      "session": "bench-2be9e83f-8589-45b4-8278-8b00394cb666",
+      "message": "What is connection pooling?",
+      "correct": true,
+      "answer": "Connection pooling is a technique used to maintain a cache of active database connections so they can be reused for future requests, rather than opening and closing a new connection to PostgreSQL every time an application needs to run a query. This significantly reduces the overhead and latency of establishing connections, allowing Project Nimbus to handle high concurrency much more efficiently.",
+      "calls": 3,
+      "input": 1062,
+      "output": 119,
+      "reasoning": 0,
+      "total": 1181
+    },
+    {
+      "session": "bench-2be9e83f-8589-45b4-8278-8b00394cb666",
+      "message": "Explain database transactions.",
+      "correct": true,
+      "answer": "A **database transaction** is a sequence of one or more SQL operations executed as a single, indivisible unit of work. \n\nTransactions in PostgreSQL ensure data integrity through the **ACID** properties:\n* **Atomicity:** All operations in the transaction succeed, or none of them do (all-or-nothing). If an error occurs, the changes are rolled back.\n* **Consistency:** The transaction brings the database from one valid state to another, obeying all defined rules and constraints.\n* **Isolation:** Concurrent transactions execute without interfering with one another, preventing issues like reading uncommitted data.\n* **Durability:** Once a transaction is successfully committed, its changes are permanent, even in the event of a system crash.",
+      "calls": 3,
+      "input": 1253,
+      "output": 244,
+      "reasoning": 0,
+      "total": 1497
+    },
+    {
+      "session": "bench-2be9e83f-8589-45b4-8278-8b00394cb666",
+      "message": "What is my project called?",
+      "correct": true,
+      "answer": "The name of your project is **Nimbus** (or Project Nimbus).",
+      "calls": 3,
+      "input": 1645,
+      "output": 192,
+      "reasoning": 0,
+      "total": 1837
+    },
+    {
+      "session": "bench-2be9e83f-8589-45b4-8278-8b00394cb666",
+      "message": "Which database does my project use?",
+      "correct": true,
+      "answer": "Based on the conversation history, your project uses **PostgreSQL**.",
+      "calls": 3,
+      "input": 1446,
+      "output": 178,
+      "reasoning": 0,
+      "total": 1624
+    },
+    {
+      "session": "bench-2be9e83f-8589-45b4-8278-8b00394cb666",
+      "message": "Write a SQL query to create an index on a users email column.",
+      "correct": true,
+      "answer": "Here is the SQL query to create an index on the `email` column for your project, **Nimbus**, which uses **PostgreSQL**.\n\n### SQL Query\n\n```sql\nCREATE INDEX idx_users_email ON users (email);\n```\n\n### Explanation\n\n* **`CREATE INDEX`**: This is the standard PostgreSQL command to build a new index on a table.\n* **`idx_users_email`**: This is a descriptive, best-practice naming convention for the index, combining the table name (`users`) and the column being indexed (`email`).\n* **`ON users (email)`**: This specifies that the index should be built on the `email` column of the `users` table. \n\nBecause PostgreSQL uses **B-tree** indexes by default (as we discussed earlier), this index will efficiently optimize both exact-match lookups (e.g., `WHERE email = 'user@example.com'`) and range queries while keeping the data sorted under the hood.",
+      "calls": 3,
+      "input": 1393,
+      "output": 393,
+      "reasoning": 0,
+      "total": 1786
+    }
+  ],
+  "full:1": [
+    {
+      "session": "bench-94cf36f0-cbae-4e30-aa5a-5e9c1f8f1fe4",
+      "message": "I prefer Go and my service must handle 500 requests per second. Acknowledge briefly.",
+      "correct": false,
+      "answer": "Stored.",
+      "calls": 1,
+      "input": 372,
+      "output": 71,
+      "reasoning": 0,
+      "total": 443
+    },
+    {
+      "session": "bench-94cf36f0-cbae-4e30-aa5a-5e9c1f8f1fe4",
+      "message": "Explain what a load balancer does.",
+      "correct": true,
+      "answer": "A load balancer is a device or software (such as Nginx) that distributes incoming network traffic or computing tasks across multiple servers or resources. \n\nIts primary functions are to:\n* **Optimize efficiency and response time:** Prevent any single server from becoming a bottleneck while others sit idle.\n* **Increase reliability and availability:** Ensure that if one server fails, traffic is automatically rerouted to healthy servers.\n* **Scale capacity:** Handle high volumes of traffic (such as your 500 requests per second in Go) seamlessly by spreading the load.",
+      "calls": 2,
+      "input": 810,
+      "output": 158,
+      "reasoning": 0,
+      "total": 968
+    },
+    {
+      "session": "bench-94cf36f0-cbae-4e30-aa5a-5e9c1f8f1fe4",
+      "message": "Explain the token bucket algorithm.",
+      "correct": true,
+      "answer": "The **token bucket** algorithm is a traffic-management technique used to control the rate of data transmissions or API requests. \n\nHere is how it works:\n* **The Bucket:** A container with a maximum capacity that holds \"tokens.\"\n* **Token Generation:** Tokens are added to the bucket at a constant, predefined rate (e.g., matching your system's limit).\n* **Consuming Tokens:** Every time a request comes in, it must \"consume\" one or more tokens from the bucket.\n* **Handling Bursts:** If the bucket has accumulated unused tokens, a sudden burst of requests can be processed immediately, up to the maximum capacity of the bucket.\n* **Dropping/Delaying:** If the bucket is empty when a request arrives, the request is either throttled (delayed) or rejected (dropped) until new tokens are generated. \n\nIt is ideal for systems requiring a steady average rate while safely absorbing short bursts of traffic.",
+      "calls": 2,
+      "input": 1028,
+      "output": 244,
+      "reasoning": 0,
+      "total": 1272
+    },
+    {
+      "session": "bench-94cf36f0-cbae-4e30-aa5a-5e9c1f8f1fe4",
+      "message": "What is horizontal scaling?",
+      "correct": true,
+      "answer": "**Horizontal scaling** (also known as scaling out) is the method of increasing a system's capacity by adding more servers or machines to your existing pool, rather than making a single server more powerful. \n\nIn this architecture, a load balancer typically sits in front of the servers to distribute incoming traffic\u2014such as your 500 requests per second\u2014across all available nodes.",
+      "calls": 2,
+      "input": 1446,
+      "output": 122,
+      "reasoning": 0,
+      "total": 1568
+    },
+    {
+      "session": "bench-94cf36f0-cbae-4e30-aa5a-5e9c1f8f1fe4",
+      "message": "Explain caching strategies.",
+      "correct": true,
+      "answer": "**Caching strategies** are techniques used to store frequently accessed data in a fast, temporary storage layer (like memory/RAM) to reduce latency and backend database load. \n\nFor your Go service handling 500 requests per second, common strategies include:\n\n* **Cache-Aside (Lazy Loading):** The application checks the cache first. If a miss occurs, it queries the database, populates the cache, and returns the data. Best for read-heavy workloads.\n* **Write-Through:** The application writes data to the cache and the database simultaneously. Ensures data consistency but adds write latency.\n* **Write-Behind (Write-Back):** The application writes data to the cache, which asynchronously updates the database later. Extremely fast writes, but risks data loss if the cache fails before syncing.\n* **Time-To-Live (TTL):** Automatically expires cached items after a set duration to prevent stale data.\n* **Eviction Policies (e.g., LRU):** Determines what data to remove when the cache is full (e.g., Least Recently Used).",
+      "calls": 2,
+      "input": 1308,
+      "output": 264,
+      "reasoning": 0,
+      "total": 1572
+    },
+    {
+      "session": "bench-94cf36f0-cbae-4e30-aa5a-5e9c1f8f1fe4",
+      "message": "What request rate must my service handle?",
+      "correct": true,
+      "answer": "The request rate constraint specified is 500 requests per second.",
+      "calls": 2,
+      "input": 1811,
+      "output": 68,
+      "reasoning": 0,
+      "total": 1879
+    },
+    {
+      "session": "bench-94cf36f0-cbae-4e30-aa5a-5e9c1f8f1fe4",
+      "message": "Which language do I prefer?",
+      "correct": true,
+      "answer": "Go",
+      "calls": 2,
+      "input": 1860,
+      "output": 49,
+      "reasoning": 0,
+      "total": 1909
+    },
+    {
+      "session": "bench-94cf36f0-cbae-4e30-aa5a-5e9c1f8f1fe4",
+      "message": "Write a small health check handler in my preferred language.",
+      "correct": true,
+      "answer": "Here is a lightweight, production-ready health check handler written in Go, perfectly suited for a service handling 500 requests per second (and well beyond).\n\n### Go Code\n\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\t\"log\"\n\t\"net/http\"\n)\n\n// HealthResponse defines the JSON structure for the health check output.\ntype HealthResponse struct {\n\tStatus string `json:\"status\"`\n}\n\n// HealthCheckHandler returns an http.HandlerFunc that reports the service status.\nfunc HealthCheckHandler(w http.ResponseWriter, r *http.Request) {\n\t// Ensure only GET requests are allowed\n\tif r.Method != http.MethodGet {\n\t\thttp.Error(w, \"Method not allowed\", http.StatusMethodNotAllowed)\n\t\treturn\n\t}\n\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\n\t// Encode response directly to the response stream to minimize memory allocations\n\tresponse := HealthResponse{Status: \"healthy\"}\n\tif err := json.NewEncoder(w).Encode(response); err != nil {\n\t\tlog.Printf(\"Failed to encode health check response: %v\", err)\n\t}\n}\n\nfunc main() {\n\t// Register the health check endpoint\n\thttp.HandleFunc(\"/health\", HealthCheckHandler)\n\n\tlog.Println(\"Server is running on port 8080...\")\n\tif err := http.ListenAndServe(\":8080\", nil); err != nil {\n\t\tlog.Fatalf(\"Server failed to start: %v\", err)\n\t}\n}\n```\n\n### Explanation\n\n1. **Idiomatic Routing:** It uses Go's standard `net/http` library, which is exceptionally fast, lightweight, and capable of easily handling your 500 RPS requirement without external frameworks.\n2. **Method Guard:** It checks for the `GET` method to enforce correct RESTful behavior and returns a `405 Method Not Allowed` if any other verb is used.\n3. **JSON Encoding:** It sets the `Content-Type` header to `application/json` and uses `json.NewEncoder(w).Encode()` to stream the JSON output directly. This avoids buffering the entire payload into memory, reducing GC (Garbage Collection) overhead under high concurrency.\n4. **Error Handling:** If encoding fails, it logs the error internally while maintaining a resilient response pattern.",
+      "calls": 2,
+      "input": 1867,
+      "output": 576,
+      "reasoning": 0,
+      "total": 2443
+    }
+  ],
+  "window:1": [
+    {
+      "session": "bench-4a482b4c-cc24-4d22-9a74-192269d4221e",
+      "message": "I prefer Go and my service must handle 500 requests per second. Acknowledge briefly.",
+      "correct": false,
+      "answer": "Stored.",
+      "calls": 1,
+      "input": 372,
+      "output": 71,
+      "reasoning": 0,
+      "total": 443
+    },
+    {
+      "session": "bench-4a482b4c-cc24-4d22-9a74-192269d4221e",
+      "message": "Explain what a load balancer does.",
+      "correct": true,
+      "answer": "A load balancer acts as a reverse proxy that distributes incoming network traffic (such as your 500 requests per second) across multiple computing resources or servers. Its primary goals are to optimize response times, prevent any single server from becoming overloaded, maximize throughput, and ensure high availability.",
+      "calls": 2,
+      "input": 810,
+      "output": 102,
+      "reasoning": 0,
+      "total": 912
+    },
+    {
+      "session": "bench-4a482b4c-cc24-4d22-9a74-192269d4221e",
+      "message": "Explain the token bucket algorithm.",
+      "correct": true,
+      "answer": "The **token bucket algorithm** is a rate-limiting mechanism used to control the amount and speed of traffic sent to a network or service. \n\nIt works based on the following concepts:\n* **The Bucket:** A container with a maximum capacity that holds \"tokens.\"\n* **Token Generation:** Tokens are added to the bucket at a constant, predefined rate (e.g., matching your requirement of 500 requests per second).\n* **Consuming Tokens:** Every incoming request requires one (or more) tokens. If a token is available, it is removed (\"consumed\"), and the request is allowed to proceed.\n* **Handling Excess:** If the bucket is empty (meaning too many requests arrived at once), incoming requests are either delayed (queued) or rejected (rate-limited) until new tokens are generated.\n\nUnlike strict rate limiters, the token bucket allows for **burstiness**\u2014if traffic is quiet for a moment, tokens accumulate up to the bucket's maximum capacity, allowing a sudden spike of requests to be processed immediately.",
+      "calls": 2,
+      "input": 916,
+      "output": 261,
+      "reasoning": 0,
+      "total": 1177
+    },
+    {
+      "session": "bench-4a482b4c-cc24-4d22-9a74-192269d4221e",
+      "message": "What is horizontal scaling?",
+      "correct": true,
+      "answer": "**Horizontal scaling** (also known as scaling out) is the method of handling increased system load\u2014such as your 500 requests per second\u2014by adding more machines or nodes to your existing pool of servers, rather than upgrading the capacity of a single server. \n\nInstead of making one server bigger and more powerful (vertical scaling), horizontal scaling distributes the workload across multiple smaller servers working together, typically managed in front by a load balancer. This approach provides greater fault tolerance and virtually limitless growth potential.",
+      "calls": 3,
+      "input": 1441,
+      "output": 166,
+      "reasoning": 0,
+      "total": 1607
+    },
+    {
+      "session": "bench-4a482b4c-cc24-4d22-9a74-192269d4221e",
+      "message": "Explain caching strategies.",
+      "correct": true,
+      "answer": "Caching is the practice of storing frequently accessed data in a fast, temporary storage layer (like memory) to reduce database load and latency. \n\nTo handle **500 requests per second** efficiently in **Go**, you should consider these caching strategies:\n\n1. **In-Memory Caching (Local Cache):** \n   * Store data directly in the application's RAM. \n   * *Go implementation:* Use packages like `sync.Map` or `ristretto` for lightning-fast lookups without network overhead, easily handling thousands of RPS.\n2. **Distributed Caching:**\n   * Share a cache pool (e.g., Redis or Memcached) across multiple horizontally scaled Go instances to ensure data consistency.\n3. **Eviction Policies:**\n   * Implement **LRU (Least Recently Used)** or **LFU** to automatically remove stale data and keep memory usage bounded.\n4. **Cache-Aside Pattern:**\n   * Your Go app checks the cache first. On a miss, it fetches from the database, populates the cache, and returns the result.\n5. **Mitigating Stampedes:**\n   * Use **single-flight** patterns (like Go's `golang.org/x/sync/singleflight`) to prevent multiple concurrent requests for the same missing cache key from hammering your database simultaneously.",
+      "calls": 3,
+      "input": 1421,
+      "output": 430,
+      "reasoning": 0,
+      "total": 1851
+    },
+    {
+      "session": "bench-4a482b4c-cc24-4d22-9a74-192269d4221e",
+      "message": "What request rate must my service handle?",
+      "correct": true,
+      "answer": "Based on your system preferences, your service must handle **500 requests per second**.",
+      "calls": 3,
+      "input": 2241,
+      "output": 233,
+      "reasoning": 0,
+      "total": 2474
+    },
+    {
+      "session": "bench-4a482b4c-cc24-4d22-9a74-192269d4221e",
+      "message": "Which language do I prefer?",
+      "correct": false,
+      "answer": "English",
+      "calls": 3,
+      "input": 1935,
+      "output": 201,
+      "reasoning": 0,
+      "total": 2136
+    },
+    {
+      "session": "bench-4a482b4c-cc24-4d22-9a74-192269d4221e",
+      "message": "Write a small health check handler in my preferred language.",
+      "correct": true,
+      "answer": "Here is a production-ready health check handler written in Go, designed to easily handle well over your requirement of **500 requests per second**.\n\n### Go Implementation\n\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\t\"log\"\n\t\"net/http\"\n\t\"time\"\n)\n\n// HealthResponse represents the structure of our health check JSON payload.\ntype HealthResponse struct {\n\tStatus    string    `json:\"status\"`\n\tTimestamp time.Time `json:\"timestamp\"`\n}\n\n// HealthCheckHandler returns an http.HandlerFunc that responds with a 200 OK\n// and a JSON body indicating the service is healthy.\nfunc HealthCheckHandler(w http.ResponseWriter, r *http.Request) {\n\t// Only allow GET requests for the health check\n\tif r.Method != http.MethodGet {\n\t\thttp.Error(w, \"Method not allowed\", http.StatusMethodNotAllowed)\n\t\treturn\n\t}\n\n\t// Set content type header\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\n\t// Construct response\n\tresponse := HealthResponse{\n\t\tStatus:    \"healthy\",\n\t\tTimestamp: time.Now().UTC(),\n\t}\n\n\t// Encode and send JSON response\n\tif err := json.NewEncoder(w).Encode(response); err != nil {\n\t\tlog.Printf(\"Failed to encode health check response: %v\", err)\n\t}\n}\n\nfunc main() {\n\t// Register the health check handler to the \"/health\" route\n\thttp.HandleFunc(\"/health\", HealthCheckHandler)\n\n\tlog.Println(\"Server is starting on port 8080...\")\n\t\n\t// Start the HTTP server. Go's net/http standard library easily handles \n\t// tens of thousands of requests per second concurrently via goroutines.\n\tif err := http.ListenAndServe(\":8080\", nil); err != nil {\n\t\tlog.Fatalf(\"Server failed to start: %v\", err)\n\t}\n}\n```\n\n### Explanation:\n\n1. **Standard Library Performance:** \n   We use Go's built-in `net/http` package. Go automatically spawns a lightweight goroutine for every incoming connection, meaning it can easily scale past your **500 RPS** target (often handling tens of thousands of RPS on modest hardware).\n2. **Method Validation:** \n   The handler explicitly checks if the HTTP method is `GET` (`http.MethodGet`), returning a `405 Method Not Allowed` otherwise.\n3. **JSON Response:** \n   It sets the `Content-Type: application/json` header, uses `http.StatusOK` (200), and encodes a clean JSON payload containing the current timestamp and status. This is ideal for orchestrators like Kubernetes or load balancers (like Nginx/AWS ALB) that poll health endpoints.\n4. **Error Resilience:** \n   If the JSON encoder fails, it logs the error rather than crashing the request lifecycle, ensuring stability under heavy load.",
+      "calls": 3,
+      "input": 1877,
+      "output": 865,
+      "reasoning": 0,
+      "total": 2742
+    }
+  ]
+}

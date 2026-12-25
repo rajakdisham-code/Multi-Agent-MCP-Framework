@@ -1,16 +1,14 @@
 class AgentMemory:
+    """Execution records for the dashboard, kept separately per session."""
 
     def __init__(self):
-        self.history = []
+        self.history = {}
 
-    def add(self, item):
+    def add(self, item, session_id="default"):
+        self.history.setdefault(session_id, []).append(item)
 
-        self.history.append(item)
+    def get_history(self, session_id="default"):
+        return self.history.get(session_id, [])
 
-    def get_history(self):
-
-        return self.history
-
-    def clear(self):
-
-        self.history.clear()
+    def clear(self, session_id="default"):
+        self.history.pop(session_id, None)

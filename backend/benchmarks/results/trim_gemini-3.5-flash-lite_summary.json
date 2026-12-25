@@ -1,0 +1,20 @@
+{
+  "full": {
+    "calls": 32,
+    "input": 18846,
+    "output": 1990,
+    "total": 20836,
+    "correct": "16/16"
+  },
+  "trim": {
+    "calls": 32,
+    "input": 14563,
+    "output": 2245,
+    "total": 16808,
+    "correct": "16/16"
+  },
+  "reduction_percent": {
+    "input": 22.7,
+    "total": 19.3
+  }
+}

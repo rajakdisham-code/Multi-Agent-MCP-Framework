@@ -1,0 +1,72 @@
+{
+  "baseline_commit": "2af0c4c69ae0012f882dd75411259003dfe175f3",
+  "mode": "smoke",
+  "original": {
+    "A": {
+      "completion": "0/1",
+      "delivery": "0/1",
+      "utilization": "0/0",
+      "utilization_excl_presolved": "0/0",
+      "not_injected": 0,
+      "leaks": 0
+    },
+    "B": {
+      "completion": "0/1",
+      "delivery": "0/1",
+      "utilization": "0/0",
+      "utilization_excl_presolved": "0/0",
+      "not_injected": 0,
+      "leaks": 0
+    },
+    "C": {
+      "completion": "0/1",
+      "delivery": "0/1",
+      "utilization": "0/0",
+      "utilization_excl_presolved": "0/0",
+      "not_injected": 0,
+      "leaks": 0
+    },
+    "all": {
+      "completion": "0/3",
+      "delivery": "0/3",
+      "utilization": "0/0",
+      "utilization_excl_presolved": "0/0",
+      "not_injected": 0,
+      "leaks": 0
+    }
+  },
+  "current": {
+    "A": {
+      "completion": "0/1",
+      "delivery": "1/1",
+      "utilization": "0/1",
+      "utilization_excl_presolved": "0/1",
+      "not_injected": 0,
+      "leaks": 0
+    },
+    "B": {
+      "completion": "1/1",
+      "delivery": "1/1",
+      "utilization": "1/1",
+      "utilization_excl_presolved": "1/1",
+      "not_injected": 0,
+      "leaks": 0
+    },
+    "C": {
+      "completion": "1/1",
+      "delivery": "1/1",
+      "utilization": "1/1",
+      "utilization_excl_presolved": "1/1",
+      "not_injected": 0,
+      "leaks": 0
+    },
+    "all": {
+      "completion": "2/3",
+      "delivery": "3/3",
+      "utilization": "2/3",
+      "utilization_excl_presolved": "2/3",
+      "not_injected": 0,
+      "leaks": 0
+    }
+  }
+}

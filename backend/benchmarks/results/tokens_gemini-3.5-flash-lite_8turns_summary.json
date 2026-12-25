@@ -1,0 +1,24 @@
+{
+  "full": {
+    "calls": 31,
+    "input": 20476,
+    "output": 2754,
+    "reasoning": 0,
+    "total": 23230,
+    "avg_total_per_turn": 1452,
+    "correct": "15/16"
+  },
+  "window": {
+    "calls": 41,
+    "input": 19589,
+    "output": 3844,
+    "reasoning": 0,
+    "total": 23433,
+    "avg_total_per_turn": 1465,
+    "correct": "14/16"
+  },
+  "reduction_percent": {
+    "input": 4.3,
+    "total": -0.9
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "tasks": 30,
+    "routing_accuracy": 0.9666666666666667,
+    "dependency_accuracy": 0.0,
+    "holdout_accuracy": 1.0
+  },
+  "current": {
+    "tasks": 30,
+    "routing_accuracy": 1.0,
+    "dependency_accuracy": 1.0,
+    "holdout_accuracy": 1.0
+  },
+  "change_points": 3.3,
+  "relative_improvement_percent": 3.4
+}

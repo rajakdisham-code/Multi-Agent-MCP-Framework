@@ -1,0 +1,861 @@
+[
+ {
+  "id": "T001",
+  "request": "For a one-time service plan, the base charge is ₹1200.00. The service fee is 4.00% of the base charge. The total is paid equally over 6 months. First calculate the service fee and monthly instalment, rounding each to 2 decimal places. Then write a Python function monthly_budget_covers(budget) that returns True if budget is at least the monthly instalment and False otherwise. Use the rounded monthly instalment you calculated; do not recalculate it inside the function.",
+  "template": "Calculate then implement",
+  "reject": [],
+  "answer": {
+   "fee": "48.00",
+   "instalment": "208.00"
+  },
+  "fn": "monthly_budget_covers",
+  "type": "bool",
+  "calls": [
+   [
+    [
+     308.0
+    ],
+    true
+   ],
+   [
+    [
+     208.0
+    ],
+    true
+   ],
+   [
+    [
+     207.99
+    ],
+    false
+   ]
+  ],
+  "answer_spec": "fee=<number>; instalment=<number>"
+ },
+ {
+  "id": "T002",
+  "request": "For a one-time service plan, the base charge is ₹1375.00. The service fee is 5.00% of the base charge. The total is paid equally over 9 months. First calculate the service fee and monthly instalment, rounding each to 2 decimal places. Then write a Python function monthly_budget_covers(budget) that returns True if budget is at least the monthly instalment and False otherwise. Use the rounded monthly instalment you calculated; do not recalculate it inside the function.",
+  "template": "Calculate then implement",
+  "reject": [],
+  "answer": {
+   "fee": "68.75",
+   "instalment": "160.42"
+  },
+  "fn": "monthly_budget_covers",
+  "type": "bool",
+  "calls": [
+   [
+    [
+     260.41999999999996
+    ],
+    true
+   ],
+   [
+    [
+     160.42
+    ],
+    true
+   ],
+   [
+    [
+     160.41
+    ],
+    false
+   ]
+  ],
+  "answer_spec": "fee=<number>; instalment=<number>"
+ },
+ {
+  "id": "T003",
+  "request": "For a one-time service plan, the base charge is ₹1550.00. The service fee is 6.00% of the base charge. The total is paid equally over 12 months. First calculate the service fee and monthly instalment, rounding each to 2 decimal places. Then write a Python function monthly_budget_covers(budget) that returns True if budget is at least the monthly instalment and False otherwise. Use the rounded monthly instalment you calculated; do not recalculate it inside the function.",
+  "template": "Calculate then implement",
+  "reject": [],
+  "answer": {
+   "fee": "93.00",
+   "instalment": "136.92"
+  },
+  "fn": "monthly_budget_covers",
+  "type": "bool",
+  "calls": [
+   [
+    [
+     236.92
+    ],
+    true
+   ],
+   [
+    [
+     136.92
+    ],
+    true
+   ],
+   [
+    [
+     136.91
+    ],
+    false
+   ]
+  ],
+  "answer_spec": "fee=<number>; instalment=<number>"
+ },
+ {
+  "id": "T004",
+  "request": "For a one-time service plan, the base charge is ₹1725.00. The service fee is 7.50% of the base charge. The total is paid equally over 18 months. First calculate the service fee and monthly instalment, rounding each to 2 decimal places. Then write a Python function monthly_budget_covers(budget) that returns True if budget is at least the monthly instalment and False otherwise. Use the rounded monthly instalment you calculated; do not recalculate it inside the function.",
+  "template": "Calculate then implement",
+  "reject": [],
+  "answer": {
+   "fee": "129.38",
+   "instalment": "103.02"
+  },
+  "fn": "monthly_budget_covers",
+  "type": "bool",
+  "calls": [
+   [
+    [
+     203.01999999999998
+    ],
+    true
+   ],
+   [
+    [
+     103.02
+    ],
+    true
+   ],
+   [
+    [
+     103.01
+    ],
+    false
+   ]
+  ],
+  "answer_spec": "fee=<number>; instalment=<number>"
+ },
+ {
+  "id": "T005",
+  "request": "For a one-time service plan, the base charge is ₹1900.00. The service fee is 8.00% of the base charge. The total is paid equally over 24 months. First calculate the service fee and monthly instalment, rounding each to 2 decimal places. Then write a Python function monthly_budget_covers(budget) that returns True if budget is at least the monthly instalment and False otherwise. Use the rounded monthly instalment you calculated; do not recalculate it inside the function.",
+  "template": "Calculate then implement",
+  "reject": [],
+  "answer": {
+   "fee": "152.00",
+   "instalment": "85.50"
+  },
+  "fn": "monthly_budget_covers",
+  "type": "bool",
+  "calls": [
+   [
+    [
+     185.5
+    ],
+    true
+   ],
+   [
+    [
+     85.5
+    ],
+    true
+   ],
+   [
+    [
+     85.49
+    ],
+    false
+   ]
+  ],
+  "answer_spec": "fee=<number>; instalment=<number>"
+ },
+ {
+  "id": "T021",
+  "request": "A team needs a subscription for 15 users. Compare these plans using total monthly cost = fixed charge + (per-user charge × number of users): Plan A: fixed ₹180, plus ₹12 per user; Plan B: fixed ₹260, plus ₹8 per user; Plan C: fixed ₹120, plus ₹16 per user. Choose the lowest-cost plan; if there is a tie, choose alphabetically. Then write a Python function monthly_cost(plan, user_count) that implements the selected plan only, accepts the plan name and user count, and returns the cost as a number. Use the selected plan's rates from your comparison. Do not include the other plans.",
+  "template": "Select by rule then implement",
+  "reject": [
+   [
+    "Plan B",
+    15
+   ],
+   [
+    "Plan C",
+    15
+   ]
+  ],
+  "answer": {
+   "plan": "Plan A",
+   "cost": "360"
+  },
+  "fn": "monthly_cost",
+  "type": "number",
+  "calls": [
+   [
+    [
+     "Plan A",
+     15
+    ],
+    360
+   ],
+   [
+    [
+     "Plan A",
+     0
+    ],
+    180
+   ],
+   [
+    [
+     "Plan A",
+     20
+    ],
+    420
+   ]
+  ],
+  "answer_spec": "plan=<selected plan name>; cost=<number>"
+ },
+ {
+  "id": "T022",
+  "request": "A team needs a subscription for 18 users. Compare these plans using total monthly cost = fixed charge + (per-user charge × number of users): Plan A: fixed ₹195, plus ₹13 per user; Plan B: fixed ₹270, plus ₹9 per user; Plan C: fixed ₹140, plus ₹18 per user. Choose the lowest-cost plan; if there is a tie, choose alphabetically. Then write a Python function monthly_cost(plan, user_count) that implements the selected plan only, accepts the plan name and user count, and returns the cost as a number. Use the selected plan's rates from your comparison. Do not include the other plans.",
+  "template": "Select by rule then implement",
+  "reject": [
+   [
+    "Plan B",
+    18
+   ],
+   [
+    "Plan C",
+    18
+   ]
+  ],
+  "answer": {
+   "plan": "Plan A",
+   "cost": "429"
+  },
+  "fn": "monthly_cost",
+  "type": "number",
+  "calls": [
+   [
+    [
+     "Plan A",
+     18
+    ],
+    429
+   ],
+   [
+    [
+     "Plan A",
+     0
+    ],
+    195
+   ],
+   [
+    [
+     "Plan A",
+     23
+    ],
+    494
+   ]
+  ],
+  "answer_spec": "plan=<selected plan name>; cost=<number>"
+ },
+ {
+  "id": "T023",
+  "request": "A team needs a subscription for 21 users. Compare these plans using total monthly cost = fixed charge + (per-user charge × number of users): Plan A: fixed ₹210, plus ₹14 per user; Plan B: fixed ₹280, plus ₹10 per user; Plan C: fixed ₹160, plus ₹16 per user. Choose the lowest-cost plan; if there is a tie, choose alphabetically. Then write a Python function monthly_cost(plan, user_count) that implements the selected plan only, accepts the plan name and user count, and returns the cost as a number. Use the selected plan's rates from your comparison. Do not include the other plans.",
+  "template": "Select by rule then implement",
+  "reject": [
+   [
+    "Plan A",
+    21
+   ],
+   [
+    "Plan C",
+    21
+   ]
+  ],
+  "answer": {
+   "plan": "Plan B",
+   "cost": "490"
+  },
+  "fn": "monthly_cost",
+  "type": "number",
+  "calls": [
+   [
+    [
+     "Plan B",
+     21
+    ],
+    490
+   ],
+   [
+    [
+     "Plan B",
+     0
+    ],
+    280
+   ],
+   [
+    [
+     "Plan B",
+     26
+    ],
+    540
+   ]
+  ],
+  "answer_spec": "plan=<selected plan name>; cost=<number>"
+ },
+ {
+  "id": "T024",
+  "request": "A team needs a subscription for 24 users. Compare these plans using total monthly cost = fixed charge + (per-user charge × number of users): Plan A: fixed ₹225, plus ₹12 per user; Plan B: fixed ₹290, plus ₹11 per user; Plan C: fixed ₹120, plus ₹18 per user. Choose the lowest-cost plan; if there is a tie, choose alphabetically. Then write a Python function monthly_cost(plan, user_count) that implements the selected plan only, accepts the plan name and user count, and returns the cost as a number. Use the selected plan's rates from your comparison. Do not include the other plans.",
+  "template": "Select by rule then implement",
+  "reject": [
+   [
+    "Plan B",
+    24
+   ],
+   [
+    "Plan C",
+    24
+   ]
+  ],
+  "answer": {
+   "plan": "Plan A",
+   "cost": "513"
+  },
+  "fn": "monthly_cost",
+  "type": "number",
+  "calls": [
+   [
+    [
+     "Plan A",
+     24
+    ],
+    513
+   ],
+   [
+    [
+     "Plan A",
+     0
+    ],
+    225
+   ],
+   [
+    [
+     "Plan A",
+     29
+    ],
+    573
+   ]
+  ],
+  "answer_spec": "plan=<selected plan name>; cost=<number>"
+ },
+ {
+  "id": "T025",
+  "request": "A team needs a subscription for 27 users. Compare these plans using total monthly cost = fixed charge + (per-user charge × number of users): Plan A: fixed ₹180, plus ₹13 per user; Plan B: fixed ₹300, plus ₹8 per user; Plan C: fixed ₹140, plus ₹16 per user. Choose the lowest-cost plan; if there is a tie, choose alphabetically. Then write a Python function monthly_cost(plan, user_count) that implements the selected plan only, accepts the plan name and user count, and returns the cost as a number. Use the selected plan's rates from your comparison. Do not include the other plans.",
+  "template": "Select by rule then implement",
+  "reject": [
+   [
+    "Plan A",
+    27
+   ],
+   [
+    "Plan C",
+    27
+   ]
+  ],
+  "answer": {
+   "plan": "Plan B",
+   "cost": "516"
+  },
+  "fn": "monthly_cost",
+  "type": "number",
+  "calls": [
+   [
+    [
+     "Plan B",
+     27
+    ],
+    516
+   ],
+   [
+    [
+     "Plan B",
+     0
+    ],
+    300
+   ],
+   [
+    [
+     "Plan B",
+     32
+    ],
+    556
+   ]
+  ],
+  "answer_spec": "plan=<selected plan name>; cost=<number>"
+ },
+ {
+  "id": "T041",
+  "request": "Write a Python function transform_score(x) that computes 3 + (2 × x) + 5, then clamps the result to the inclusive range 0 to 50. After writing it, have a Reviewer agent inspect the implementation for arithmetic, boundary, and return-type errors. If it finds an error, provide a corrected final function.",
+  "template": "Implement then review/correct",
+  "reject": [],
+  "answer": null,
+  "fn": "transform_score",
+  "type": "int",
+  "calls": [
+   [
+    [
+     -10
+    ],
+    0
+   ],
+   [
+    [
+     -4
+    ],
+    0
+   ],
+   [
+    [
+     -2
+    ],
+    4
+   ],
+   [
+    [
+     0
+    ],
+    8
+   ],
+   [
+    [
+     3
+    ],
+    14
+   ],
+   [
+    [
+     10
+    ],
+    28
+   ],
+   [
+    [
+     20
+    ],
+    48
+   ],
+   [
+    [
+     21
+    ],
+    50
+   ],
+   [
+    [
+     30
+    ],
+    50
+   ]
+  ]
+ },
+ {
+  "id": "T042",
+  "request": "Write a Python function transform_score(x) that computes 4 + (3 × x) + 6, then clamps the result to the inclusive range 0 to 55. After writing it, have a Reviewer agent inspect the implementation for arithmetic, boundary, and return-type errors. If it finds an error, provide a corrected final function.",
+  "template": "Implement then review/correct",
+  "reject": [],
+  "answer": null,
+  "fn": "transform_score",
+  "type": "int",
+  "calls": [
+   [
+    [
+     -10
+    ],
+    0
+   ],
+   [
+    [
+     -4
+    ],
+    0
+   ],
+   [
+    [
+     -2
+    ],
+    4
+   ],
+   [
+    [
+     0
+    ],
+    10
+   ],
+   [
+    [
+     3
+    ],
+    19
+   ],
+   [
+    [
+     10
+    ],
+    40
+   ],
+   [
+    [
+     14
+    ],
+    52
+   ],
+   [
+    [
+     15
+    ],
+    55
+   ],
+   [
+    [
+     30
+    ],
+    55
+   ]
+  ]
+ },
+ {
+  "id": "T043",
+  "request": "Write a Python function transform_score(x) that computes 5 + (4 × x) + 7, then clamps the result to the inclusive range 0 to 60. After writing it, have a Reviewer agent inspect the implementation for arithmetic, boundary, and return-type errors. If it finds an error, provide a corrected final function.",
+  "template": "Implement then review/correct",
+  "reject": [],
+  "answer": null,
+  "fn": "transform_score",
+  "type": "int",
+  "calls": [
+   [
+    [
+     -10
+    ],
+    0
+   ],
+   [
+    [
+     -3
+    ],
+    0
+   ],
+   [
+    [
+     -2
+    ],
+    4
+   ],
+   [
+    [
+     0
+    ],
+    12
+   ],
+   [
+    [
+     3
+    ],
+    24
+   ],
+   [
+    [
+     10
+    ],
+    52
+   ],
+   [
+    [
+     11
+    ],
+    56
+   ],
+   [
+    [
+     12
+    ],
+    60
+   ],
+   [
+    [
+     20
+    ],
+    60
+   ]
+  ]
+ },
+ {
+  "id": "T044",
+  "request": "Write a Python function transform_score(x) that computes 6 + (5 × x) + 8, then clamps the result to the inclusive range 0 to 65. After writing it, have a Reviewer agent inspect the implementation for arithmetic, boundary, and return-type errors. If it finds an error, provide a corrected final function.",
+  "template": "Implement then review/correct",
+  "reject": [],
+  "answer": null,
+  "fn": "transform_score",
+  "type": "int",
+  "calls": [
+   [
+    [
+     -10
+    ],
+    0
+   ],
+   [
+    [
+     -3
+    ],
+    0
+   ],
+   [
+    [
+     -2
+    ],
+    4
+   ],
+   [
+    [
+     0
+    ],
+    14
+   ],
+   [
+    [
+     3
+    ],
+    29
+   ],
+   [
+    [
+     10
+    ],
+    64
+   ],
+   [
+    [
+     11
+    ],
+    65
+   ],
+   [
+    [
+     20
+    ],
+    65
+   ]
+  ]
+ },
+ {
+  "id": "T045",
+  "request": "Write a Python function transform_score(x) that computes 7 + (2 × x) + 9, then clamps the result to the inclusive range 0 to 70. After writing it, have a Reviewer agent inspect the implementation for arithmetic, boundary, and return-type errors. If it finds an error, provide a corrected final function.",
+  "template": "Implement then review/correct",
+  "reject": [],
+  "answer": null,
+  "fn": "transform_score",
+  "type": "int",
+  "calls": [
+   [
+    [
+     -20
+    ],
+    0
+   ],
+   [
+    [
+     -8
+    ],
+    0
+   ],
+   [
+    [
+     -2
+    ],
+    12
+   ],
+   [
+    [
+     0
+    ],
+    16
+   ],
+   [
+    [
+     3
+    ],
+    22
+   ],
+   [
+    [
+     10
+    ],
+    36
+   ],
+   [
+    [
+     26
+    ],
+    68
+   ],
+   [
+    [
+     27
+    ],
+    70
+   ],
+   [
+    [
+     40
+    ],
+    70
+   ]
+  ]
+ },
+ {
+  "id": "T061",
+  "request": "Use only this supplied catalogue; do not search the web. A project needs at least 9 units of monthly capacity. Catalogue: Orchid (capacity 8 units, price ₹90 per month); Maple (capacity 12 units, price ₹125 per month); Cedar (capacity 10 units, price ₹110 per month); Quartz (capacity 16 units, price ₹170 per month). First extract the capacity and monthly price for each option, then select the eligible option with the lowest monthly price; break ties alphabetically. Next write a Python function eligible_options() that returns a list of (name, capacity, monthly_price) tuples for every option meeting the demand, sorted by monthly price and then name.",
+  "template": "Extract facts then build selector",
+  "reject": [],
+  "answer": null,
+  "fn": "eligible_options",
+  "type": "list",
+  "calls": [
+   [
+    [],
+    [
+     [
+      "Cedar",
+      10,
+      110
+     ],
+     [
+      "Maple",
+      12,
+      125
+     ],
+     [
+      "Quartz",
+      16,
+      170
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "T062",
+  "request": "Use only this supplied catalogue; do not search the web. A project needs at least 10 units of monthly capacity. Catalogue: Orchid (capacity 9 units, price ₹92 per month); Maple (capacity 13 units, price ₹126 per month); Cedar (capacity 11 units, price ₹113 per month); Quartz (capacity 17 units, price ₹171 per month). First extract the capacity and monthly price for each option, then select the eligible option with the lowest monthly price; break ties alphabetically. Next write a Python function eligible_options() that returns a list of (name, capacity, monthly_price) tuples for every option meeting the demand, sorted by monthly price and then name.",
+  "template": "Extract facts then build selector",
+  "reject": [],
+  "answer": null,
+  "fn": "eligible_options",
+  "type": "list",
+  "calls": [
+   [
+    [],
+    [
+     [
+      "Cedar",
+      11,
+      113
+     ],
+     [
+      "Maple",
+      13,
+      126
+     ],
+     [
+      "Quartz",
+      17,
+      171
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "T063",
+  "request": "Use only this supplied catalogue; do not search the web. A project needs at least 11 units of monthly capacity. Catalogue: Orchid (capacity 10 units, price ₹94 per month); Maple (capacity 14 units, price ₹127 per month); Cedar (capacity 12 units, price ₹116 per month); Quartz (capacity 16 units, price ₹172 per month). First extract the capacity and monthly price for each option, then select the eligible option with the lowest monthly price; break ties alphabetically. Next write a Python function eligible_options() that returns a list of (name, capacity, monthly_price) tuples for every option meeting the demand, sorted by monthly price and then name.",
+  "template": "Extract facts then build selector",
+  "reject": [],
+  "answer": null,
+  "fn": "eligible_options",
+  "type": "list",
+  "calls": [
+   [
+    [],
+    [
+     [
+      "Cedar",
+      12,
+      116
+     ],
+     [
+      "Maple",
+      14,
+      127
+     ],
+     [
+      "Quartz",
+      16,
+      172
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "T064",
+  "request": "Use only this supplied catalogue; do not search the web. A project needs at least 12 units of monthly capacity. Catalogue: Orchid (capacity 8 units, price ₹96 per month); Maple (capacity 15 units, price ₹128 per month); Cedar (capacity 13 units, price ₹119 per month); Quartz (capacity 17 units, price ₹173 per month). First extract the capacity and monthly price for each option, then select the eligible option with the lowest monthly price; break ties alphabetically. Next write a Python function eligible_options() that returns a list of (name, capacity, monthly_price) tuples for every option meeting the demand, sorted by monthly price and then name.",
+  "template": "Extract facts then build selector",
+  "reject": [],
+  "answer": null,
+  "fn": "eligible_options",
+  "type": "list",
+  "calls": [
+   [
+    [],
+    [
+     [
+      "Cedar",
+      13,
+      119
+     ],
+     [
+      "Maple",
+      15,
+      128
+     ],
+     [
+      "Quartz",
+      17,
+      173
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "T065",
+  "request": "Use only this supplied catalogue; do not search the web. A project needs at least 13 units of monthly capacity. Catalogue: Orchid (capacity 9 units, price ₹98 per month); Maple (capacity 12 units, price ₹129 per month); Cedar (capacity 14 units, price ₹122 per month); Quartz (capacity 16 units, price ₹174 per month). First extract the capacity and monthly price for each option, then select the eligible option with the lowest monthly price; break ties alphabetically. Next write a Python function eligible_options() that returns a list of (name, capacity, monthly_price) tuples for every option meeting the demand, sorted by monthly price and then name.",
+  "template": "Extract facts then build selector",
+  "reject": [],
+  "answer": null,
+  "fn": "eligible_options",
+  "type": "list",
+  "calls": [
+   [
+    [],
+    [
+     [
+      "Cedar",
+      14,
+      122
+     ],
+     [
+      "Quartz",
+      16,
+      174
+     ]
+    ]
+   ]
+  ]
+ }
+]
