@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Play, Sparkles } from "lucide-react";
 
 import api from "../services/api";
+import { streamExecute } from "../services/stream";
 import { useExecution } from "../context/ExecutionContext";
 
 export default function Workspace() {
@@ -16,6 +17,22 @@ export default function Workspace() {
         setMemory
     } = useExecution();
 
+    const controller = useRef(null);
+    const [error, setError] = useState("");
+
+    function updateStep(id, changes) {
+        setResults(prev => prev.map(r => (r.id === id ? { ...r, ...changes } : r)));
+    }
+
+    function handleEvent(event, data) {
+        if (event === "plan") {
+            setPlan(data.plan);
+            setResults(data.plan.map(s => ({ ...s, status: "pending", output: "Pending..." })));
+        }
+        if (event === "step_start") updateStep(data.id, { status: "running", output: "Running..." });
+        if (event === "step_end") updateStep(data.id, data);
+    }
+
     async function executeWorkflow() {
 
         if (!prompt.trim()) return;
@@ -23,17 +40,12 @@ export default function Workspace() {
         try {
 
             setLoading(true);
+            setError("");
+            setPlan([]);
+            setResults([]);
 
-            const response = await api.post("/execute", {
-                message: prompt
-            });
-
-            console.log("Execute Response:");
-            console.log(JSON.stringify(response.data, null, 2));
-
-            setPlan(response.data.plan || []);
-
-            setResults(response.data.results || []);
+            controller.current = new AbortController();
+            await streamExecute(prompt, handleEvent, controller.current.signal);
 
             const memoryResponse = await api.get("/memory");
 
@@ -41,15 +53,12 @@ export default function Workspace() {
 
         } catch (err) {
 
-            console.error("ERROR:", err);
-
-            if (err.response) {
-                console.log("Status:", err.response.status);
-                console.log("Data:", err.response.data);
-            }
-
-            alert("Execution Failed");
-
+            setError(err.name === "AbortError" ? "Stopped." : err.message);
+            setResults(prev => prev.map(r =>
+                r.status === "pending" || r.status === "running"
+                    ? { ...r, status: "skipped", output: "Not completed." }
+                    : r
+            ));
 
         } finally {
 
@@ -95,6 +104,14 @@ or
             />
 
             <div className="workspace-footer">
+
+                {error && <span role="alert">{error}</span>}
+
+                {loading && (
+                    <button className="execute-button" onClick={() => controller.current?.abort()}>
+                        Stop
+                    </button>
+                )}
 
                 <button
                     className="execute-button"

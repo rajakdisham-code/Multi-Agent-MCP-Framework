@@ -1,4 +1,5 @@
 import { Bot } from "lucide-react";
+import ReactMarkdown from "react-markdown";
 import { useExecution } from "../context/ExecutionContext";
 
 export default function Results() {
@@ -39,18 +40,10 @@ export default function Results() {
 
                             </div>
 
-                            <div>
-
-                                <strong>
-
-                                    {
-                                        item.output !== undefined
-                                            ? String(item.output)
-                                            : "Done"
-                                    }
-
-                                </strong>
-
+                            <div className="result-output markdown">
+                                <ReactMarkdown>
+                                    {item.output !== undefined ? String(item.output) : "Done"}
+                                </ReactMarkdown>
                             </div>
 
                         </div>

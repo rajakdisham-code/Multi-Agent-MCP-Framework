@@ -38,7 +38,7 @@ const allAgents = [
 
 export default function Agents() {
 
-  const { plan, loading } = useExecution();
+  const { plan, results, loading } = useExecution();
 
   return (
     <div className="panel">
@@ -58,7 +58,8 @@ export default function Agents() {
 
         let status = "Idle";
 
-        if (loading && active) status = "Running";
+        if (loading && results.some((r) => r.agent === agent.name && r.status === "running")) status = "Running";
+        if (loading && plan.length === 0 && agent.name === "Planner Agent") status = "Running";
 
         return (
 
